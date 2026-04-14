@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: awesome-knuth-9ef0a620a2-scaler
+  namespace: apps-dev
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /ap-southeast-1-backstractelb-7a7547-coll-435fe7c232894b69b41c3ac36e8a88bd/ # e.g. /infallible-naveen-... awesome-knuth-9ef0a620a2/
+  scaleTargetRef:
+    name: awesome-knuth-9ef0a620a2-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: awesome-knuth-9ef0a620a2-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
